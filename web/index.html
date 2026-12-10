@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Локальное сжатие PDF. Файлы не покидают ваш компьютер.">
+  <title>PDF Сжато — сжатие PDF офлайн</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PDF Сжато — главная">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 3.5h10l7 7V28H8z"/><path d="M18 4v7h7M11.5 18h10M11.5 22h7"/></svg><span>PDF</span></span>
+        <span>pdf<span class="brand-strong">сжато</span></span>
+      </a>
+      <div class="private-label"><span class="lock" aria-hidden="true">●</span> Только на этом устройстве</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> ЛОКАЛЬНО · БЕЗ ПОТЕРИ КАЧЕСТВА</div>
+        <h1>Меньше мегабайт.<br><span>Тот же документ.</span></h1>
+        <p class="intro">Уменьшите PDF, не ухудшая текст, фотографии или сканы. Файл обрабатывается прямо здесь — он никуда не загружается.</p>
+      </section>
+
+      <section class="work-card" aria-label="Сжатие PDF">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Выбрать или перетащить PDF-файл">
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M14 6h14l9 9v25H14z"/><path d="M28 6v10h9M20 29l5-5 5 5M25 24v11"/></svg>
+          </div>
+          <div class="drop-title">Перетащите PDF сюда</div>
+          <div class="drop-subtitle">или <button class="text-button" id="browseButton" type="button">выберите файл</button> на компьютере</div>
+          <div class="file-limit">PDF · до 120 МБ</div>
+        </div>
+        <div class="selected-file" id="selectedFile" hidden>
+          <div class="pdf-icon">PDF</div>
+          <div class="selected-meta"><strong id="fileName"></strong><span id="fileSize"></span></div>
+          <button class="remove-button" id="removeButton" type="button" aria-label="Убрать файл">×</button>
+        </div>
+        <div class="action-row">
+          <button class="primary-button" id="compressButton" type="button" disabled>
+            <span class="button-label">Сжать PDF</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <label class="goal-control" for="goalInput">Цель <input id="goalInput" type="number" min="0.1" max="120" step="0.1" value="2.0" inputmode="decimal"> МБ</label>
+          <span class="action-hint">Только методы без потерь — без пережатия фото</span>
+        </div>
+        <div class="progress" id="progress" hidden><span class="spinner"></span><span>Оптимизируем PDF на этом устройстве…</span></div>
+        <div class="result" id="result" hidden aria-live="polite"></div>
+        <div class="error" id="error" hidden role="alert"></div>
+      </section>
+
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">◎</span><div><strong>Никаких загрузок</strong><span>Файлы остаются на вашем устройстве</span></div></div>
+        <div class="trust-item"><span class="trust-icon">⌁</span><div><strong>Без потери качества</strong><span>Фото и сканы не пережимаются</span></div></div>
+        <div class="trust-item"><span class="trust-icon">⌑</span><div><strong>Личная информация в безопасности</strong><span>Подходит для документов и паспортов</span></div></div>
+      </div>
+
+      <section class="note-card">
+        <span class="note-icon">i</span>
+        <p><strong>Важно о размере.</strong> Мы применяем только методы без потерь: удаляем дубли и оптимизируем внутренние данные PDF. Если документ состоит из уже сжатых фотографий или сканов, уменьшить его до 2 МБ без потери качества может быть невозможно — мы не будем портить изображение ради целевого размера.</p>
+      </section>
+      <footer>Работает офлайн после запуска · Ничего не отправляется в интернет</footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

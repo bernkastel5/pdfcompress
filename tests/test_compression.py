@@ -71,6 +71,29 @@ class CompressionTests(unittest.TestCase):
         self.assertEqual(self.rendered_pages(source), self.rendered_pages(result))
         self.assertGreater(stats["saved"], 5 * 1024 * 1024 - 10 * 1024)
 
+    def test_quality_mode_reencodes_large_photo_to_requested_target(self):
+        width = height = 1680
+        pixels = random.Random(987).randbytes(width * height * 3)
+        pix = pymupdf.Pixmap(pymupdf.csRGB, width, height, pixels, 0)
+        jpeg = pix.tobytes("jpeg", jpg_quality=95)
+        source_doc = pymupdf.open()
+        page = source_doc.new_page(width=600, height=800)
+        page.insert_image(page.rect, stream=jpeg)
+        source = source_doc.tobytes(garbage=0, deflate=False)
+        source_doc.close()
+
+        target = round(1.9 * 1_000_000)
+        result, stats = compress_pdf(source, target_bytes=target, allow_image_recompression=True)
+        self.assertGreater(len(source), 5 * 1024 * 1024)
+        self.assertLessEqual(len(result), target)
+        self.assertEqual(stats["target_met"], 1)
+        self.assertEqual(stats["images"], 1)
+        self.assertGreater(stats["quality"], 0)
+        doc = pymupdf.open(stream=result, filetype="pdf")
+        self.assertEqual(len(doc), 1)
+        self.assertTrue(doc[0].get_images(full=True))
+        doc.close()
+
     def test_already_compressed_large_photo_is_never_reencoded(self):
         width = height = 1800
         pixels = random.Random(123).randbytes(width * height * 3)

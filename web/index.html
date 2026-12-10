@@ -20,9 +20,9 @@
 
     <main>
       <section class="hero">
-        <div class="eyebrow"><span></span> ЛОКАЛЬНО · БЕЗ ПОТЕРИ КАЧЕСТВА</div>
-        <h1>Меньше мегабайт.<br><span>Тот же документ.</span></h1>
-        <p class="intro">Уменьшите PDF, не ухудшая текст, фотографии или сканы. Файл обрабатывается прямо здесь — он никуда не загружается.</p>
+        <div class="eyebrow"><span></span> ЛОКАЛЬНО · ВЫБИРАЕТЕ КОМПРОМИСС</div>
+        <h1>Достигните размера.<br><span>Проверьте качество.</span></h1>
+        <p class="intro">Сначала убираем лишнее без потерь. Если этого мало, можно отдельно разрешить сжатие фото — результат останется на вашем устройстве, и вы сравните страницы до скачивания.</p>
       </section>
 
       <section class="work-card" aria-label="Сжатие PDF">
@@ -40,27 +40,38 @@
           <div class="selected-meta"><strong id="fileName"></strong><span id="fileSize"></span></div>
           <button class="remove-button" id="removeButton" type="button" aria-label="Убрать файл">×</button>
         </div>
+        <fieldset class="mode-choice">
+          <legend>Как сжимать</legend>
+          <label class="mode-option selected">
+            <input type="radio" name="mode" value="quality" checked>
+            <span class="mode-copy"><strong>Постараться достичь цели</strong><span>Если lossless-сжатия мало, фото могут стать чуть мягче или уменьшиться в разрешении. До скачивания можно сравнить страницы.</span></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="lossless">
+            <span class="mode-copy"><strong>Только без потерь</strong><span>Не изменять изображения. Целевой размер может остаться недостигнутым.</span></span>
+          </label>
+        </fieldset>
         <div class="action-row">
           <button class="primary-button" id="compressButton" type="button" disabled>
             <span class="button-label">Сжать PDF</span><span class="button-arrow" aria-hidden="true">→</span>
           </button>
           <label class="goal-control" for="goalInput">Цель <input id="goalInput" type="number" min="0.1" max="120" step="0.1" value="2.0" inputmode="decimal"> МБ</label>
-          <span class="action-hint">Только методы без потерь — без пережатия фото</span>
+          <span class="action-hint" id="actionHint">Фото могут быть сжаты; сравните результат перед скачиванием.</span>
         </div>
-        <div class="progress" id="progress" hidden><span class="spinner"></span><span>Оптимизируем PDF на этом устройстве…</span></div>
+        <div class="progress" id="progress" hidden><span class="spinner"></span><span id="progressText">Ищем самый бережный вариант для целевого размера…</span></div>
         <div class="result" id="result" hidden aria-live="polite"></div>
         <div class="error" id="error" hidden role="alert"></div>
       </section>
 
       <div class="trust-row">
-        <div class="trust-item"><span class="trust-icon">◎</span><div><strong>Никаких загрузок</strong><span>Файлы остаются на вашем устройстве</span></div></div>
-        <div class="trust-item"><span class="trust-icon">⌁</span><div><strong>Без потери качества</strong><span>Фото и сканы не пережимаются</span></div></div>
-        <div class="trust-item"><span class="trust-icon">⌑</span><div><strong>Личная информация в безопасности</strong><span>Подходит для документов и паспортов</span></div></div>
+        <div class="trust-item"><span class="trust-icon">◎</span><div><strong>Без облака</strong><span>Обработка идёт локально на этом устройстве</span></div></div>
+        <div class="trust-item"><span class="trust-icon">⌁</span><div><strong>Два режима</strong><span>Строго lossless или ради цели — со сжатием фото</span></div></div>
+        <div class="trust-item"><span class="trust-icon">⌑</span><div><strong>Сначала сравните</strong><span>Перед скачиванием покажем исходный и новый PDF</span></div></div>
       </div>
 
       <section class="note-card">
         <span class="note-icon">i</span>
-        <p><strong>Важно о размере.</strong> Мы применяем только методы без потерь: удаляем дубли и оптимизируем внутренние данные PDF. Если документ состоит из уже сжатых фотографий или сканов, уменьшить его до 2 МБ без потери качества может быть невозможно — мы не будем портить изображение ради целевого размера.</p>
+        <p><strong>Честно о качестве.</strong> Уже сжатые фото нельзя заметно уменьшить строго lossless. Режим «Постараться достичь цели» пробует несколько уровней JPEG-сжатия и уменьшения разрешения, от более бережного к более сильному. Это меняет пиксели. Обязательно просмотрите документ рядом с оригиналом, особенно мелкий текст паспорта, и скачивайте только если он остаётся разборчивым. Достичь точного размера всё равно не всегда возможно.</p>
       </section>
       <footer>Работает офлайн после запуска · Ничего не отправляется в интернет</footer>
     </main>
